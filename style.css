@@ -1,0 +1,365 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  transition: background 0.8s ease, color 0.8s ease;
+  background: linear-gradient(145deg, #2b6cb0, #1a365d);
+  padding: 20px;
+}
+
+/* ============================================
+   WEATHER-BASED BACKGROUNDS
+   ============================================ */
+body.sunny {
+  background: linear-gradient(145deg, #f6ad55, #ed8936);
+  color: #1a202c;
+}
+
+body.cloudy {
+  background: linear-gradient(145deg, #a0aec0, #718096);
+  color: #1a202c;
+}
+
+body.rainy {
+  background: linear-gradient(145deg, #4a5568, #2d3748);
+  color: #e2e8f0;
+}
+
+body.snowy {
+  background: linear-gradient(145deg, #e2e8f0, #cbd5e0);
+  color: #1a202c;
+}
+
+body.misty {
+  background: linear-gradient(145deg, #9ca3af, #6b7280);
+  color: #1a202c;
+}
+
+body.night {
+  background: linear-gradient(145deg, #1a202c, #0d1117);
+  color: #e2e8f0;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  padding: 30px 35px 40px;
+  border-radius: 24px;
+  width: 520px;
+  max-width: 100%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  transition: background 0.5s ease;
+}
+
+body.sunny .container {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+body.night .container {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-weight: 300;
+  letter-spacing: 1px;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.unit-toggle {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 1rem;
+}
+
+.unit-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   SEARCH BOX
+   ============================================ */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+#cityInput {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  outline: none;
+}
+
+#cityInput::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#searchBtn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #ffb347;
+  color: #1a202c;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#searchBtn:hover {
+  background: #e6992e;
+}
+
+.geo-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.geo-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   WEATHER CARD
+   ============================================ */
+.weather-display {
+  margin-top: 6px;
+}
+
+.weather-card {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 28px 20px 24px;
+  text-align: center;
+}
+
+body.night .weather-card {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.city-name {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.temperature {
+  font-size: 3.5rem;
+  font-weight: 300;
+  margin: 4px 0 2px;
+}
+
+.condition {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 14px;
+  text-transform: capitalize;
+}
+
+.details {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1rem;
+  opacity: 0.9;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.weather-icon {
+  width: 80px;
+  height: 80px;
+  margin: 6px auto 0;
+  display: block;
+}
+
+/* ============================================
+   FORECAST
+   ============================================ */
+.forecast-display {
+  margin-top: 28px;
+}
+
+.forecast-display h2 {
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.forecast-list {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 6px 4px 12px;
+  scrollbar-width: thin;
+}
+
+.forecast-list::-webkit-scrollbar {
+  height: 4px;
+}
+
+.forecast-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.forecast-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 14px 12px;
+  border-radius: 12px;
+  min-width: 85px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+body.night .forecast-item {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.forecast-item .day {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.forecast-item .temp {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 4px 0 2px;
+}
+
+.forecast-item .condition-text {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  text-transform: capitalize;
+}
+
+.forecast-item img {
+  width: 40px;
+  height: 40px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ============================================
+   ERRORS
+   ============================================ */
+.error-message {
+  color: #feb2b2;
+  text-align: center;
+  padding: 14px 18px;
+  margin-top: 14px;
+  background: rgba(229, 62, 62, 0.2);
+  border-radius: 12px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 550px) {
+  .container {
+    padding: 22px 18px 28px;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .temperature {
+    font-size: 2.8rem;
+  }
+
+  .city-name {
+    font-size: 1.8rem;
+  }
+
+  .search-box {
+    flex-wrap: wrap;
+  }
+
+  #cityInput {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  #searchBtn {
+    flex: 1;
+  }
+
+  .geo-btn {
+    flex: 0 0 auto;
+  }
+
+  .details {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.95rem;
+  }
+
+  .forecast-list {
+    gap: 10px;
+  }
+
+  .forecast-item {
+    min-width: 72px;
+    padding: 12px 8px;
+  }
+
+  .forecast-item .temp {
+    font-size: 0.95rem;
+  }
+
+  .weather-icon {
+    width: 60px;
+    height: 60px;
+  }
+}
